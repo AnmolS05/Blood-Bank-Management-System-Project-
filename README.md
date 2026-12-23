@@ -140,3 +140,17 @@ This project helped me understand:
 - Visual communication using background imagery and card-based layout
 - Integrating PHP with MySQL for dynamic data management
 
+## Architecture
+
+Serve the dbms directory through PHP. The link check verifies local form targets without connecting to MySQL or changing records.
+
+```mermaid
+flowchart TD
+    n0["HTML forms"] --> n1["PHP handlers"] --> n2["Database connection"] --> n3["MySQL"]
+```
+
+### Local file checks
+
+```sh
+python -m unittest test_links.py
+```
